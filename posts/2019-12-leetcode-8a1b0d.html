@@ -21,6 +21,7 @@
         <meta property="og:site_name" content="日日是好日">
         <meta property="og:image" content="https://ririshihaori.com/cover.jpg">
         <meta name="twitter:card" content="summary_large_image">
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[持续更新]Leetcode刷题笔记","datePublished":"2019-12-02T16:23:55.000Z","author":{"@type":"Person","name":"Li Kangyu","url":"https://github.com/lkygithub"},"publisher":{"@type":"Person","name":"Li Kangyu"},"mainEntityOfPage":"https://ririshihaori.com/posts/2019-12-leetcode-8a1b0d.html","image":"https://ririshihaori.com/cover.jpg","keywords":"算法, 技术, Leetcode, C++","description":"1.位运算与比较运算的优先级 题号464，我能赢吗，两人轮流从给出的等差数列中取数（数列从1开始直到n，n为给出的值），取出的数之和超过某个给出的目标值游戏结束，最后一个取数的人胜利。 作法主要是用递归模拟两个人的取数过程（因为假设两个人都足够聪明），用位运算模拟取数顺序（即两个"}</script>
 
         <link href="../css/stylesheet.css" rel="stylesheet" >
         <link href="../favicon.ico" rel="shortcut icon" type="image/x-icon" >
@@ -47,9 +48,11 @@
                 <a href="../archive.html">归档</a>
                 <a href="../tags.html">标签</a>
                 <a href="../search.html">搜索</a>
+                <a href="../about.html">关于</a>
                 <button id="theme-toggle" type="button" title="切换深色/浅色"></button>
             </nav>
         </section>
+        <div id="progress"><i></i></div>
 <section class="blog-post">
     <h1>[持续更新]Leetcode刷题笔记</h1>
     <div class="blog-post-subheader">
@@ -803,6 +806,34 @@ public:
                         box.classList.add('show');
                     });
                 }
+            })();
+        </script>
+        <script>
+            // Reading progress for the long posts, plus a way back to the top.
+            // The bar is a fixed strip at the very top; the button only shows
+            // once the reader is a screen or so down the page.
+            (function () {
+                var bar = document.querySelector('#progress i');
+                var top = document.createElement('a');
+                top.id = 'to-top';
+                top.href = '#';
+                top.textContent = '↑';
+                top.setAttribute('aria-label', '回到顶部');
+                document.body.appendChild(top);
+                var body = document.querySelector('.blog-post-content') || document.body;
+
+                function update() {
+                    var start = body.offsetTop;
+                    var end = start + body.offsetHeight - window.innerHeight;
+                    var p = (window.scrollY - start) / Math.max(1, end - start);
+                    p = p < 0 ? 0 : p > 1 ? 1 : p;
+                    if (bar) bar.style.width = (p * 100).toFixed(1) + '%';
+                    top.classList.toggle('show', window.scrollY > window.innerHeight);
+                }
+
+                window.addEventListener('scroll', update, { passive: true });
+                window.addEventListener('resize', update);
+                update();
             })();
         </script>
     </body>

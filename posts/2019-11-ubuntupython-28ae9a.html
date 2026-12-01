@@ -21,6 +21,7 @@
         <meta property="og:site_name" content="日日是好日">
         <meta property="og:image" content="https://ririshihaori.com/cover.jpg">
         <meta name="twitter:card" content="summary_large_image">
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Ubuntu16.04升级Python3.7","datePublished":"2019-11-25T16:23:55.000Z","author":{"@type":"Person","name":"Li Kangyu","url":"https://github.com/lkygithub"},"publisher":{"@type":"Person","name":"Li Kangyu"},"mainEntityOfPage":"https://ririshihaori.com/posts/2019-11-ubuntupython-28ae9a.html","image":"https://ririshihaori.com/cover.jpg","keywords":"Linux, Python, 技术, 操作系统, Ubuntu","description":"Ubuntu16.04默认带的Python是2.7.12和3.5，升级到Python3.7的步骤如下： 第一步，增加ppa仓库: $sudo add apt repository ppa:jonathonf/python 3.7 第二步，升级apt索引，更新python: $su"}</script>
 
         <link href="../css/stylesheet.css" rel="stylesheet" >
         <link href="../favicon.ico" rel="shortcut icon" type="image/x-icon" >
@@ -47,9 +48,11 @@
                 <a href="../archive.html">归档</a>
                 <a href="../tags.html">标签</a>
                 <a href="../search.html">搜索</a>
+                <a href="../about.html">关于</a>
                 <button id="theme-toggle" type="button" title="切换深色/浅色"></button>
             </nav>
         </section>
+        <div id="progress"><i></i></div>
 <section class="blog-post">
     <h1>Ubuntu16.04升级Python3.7</h1>
     <div class="blog-post-subheader">
@@ -220,6 +223,34 @@
                         box.classList.add('show');
                     });
                 }
+            })();
+        </script>
+        <script>
+            // Reading progress for the long posts, plus a way back to the top.
+            // The bar is a fixed strip at the very top; the button only shows
+            // once the reader is a screen or so down the page.
+            (function () {
+                var bar = document.querySelector('#progress i');
+                var top = document.createElement('a');
+                top.id = 'to-top';
+                top.href = '#';
+                top.textContent = '↑';
+                top.setAttribute('aria-label', '回到顶部');
+                document.body.appendChild(top);
+                var body = document.querySelector('.blog-post-content') || document.body;
+
+                function update() {
+                    var start = body.offsetTop;
+                    var end = start + body.offsetHeight - window.innerHeight;
+                    var p = (window.scrollY - start) / Math.max(1, end - start);
+                    p = p < 0 ? 0 : p > 1 ? 1 : p;
+                    if (bar) bar.style.width = (p * 100).toFixed(1) + '%';
+                    top.classList.toggle('show', window.scrollY > window.innerHeight);
+                }
+
+                window.addEventListener('scroll', update, { passive: true });
+                window.addEventListener('resize', update);
+                update();
             })();
         </script>
     </body>

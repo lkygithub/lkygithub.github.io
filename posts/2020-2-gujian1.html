@@ -21,6 +21,7 @@
         <meta property="og:site_name" content="日日是好日">
         <meta property="og:image" content="https://ririshihaori.com/cover.jpg">
         <meta name="twitter:card" content="summary_large_image">
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"琴心剑魄今何在","datePublished":"2020-02-17T15:34:45.000Z","author":{"@type":"Person","name":"Li Kangyu","url":"https://github.com/lkygithub"},"publisher":{"@type":"Person","name":"Li Kangyu"},"mainEntityOfPage":"https://ririshihaori.com/posts/2020-2-gujian1.html","image":"https://ririshihaori.com/cover.jpg","keywords":"游戏, 生活","description":"最近疫情严重，steam上国产游戏纷纷打骨折，所以没忍住买了古剑大礼包，123一共不到50块，这两天宅在家打完了古剑1。 貌似是第一次彻底打完并且耐心看完所有剧情的回合制武侠游戏，小时候玩仙剑，感觉重点都在如何通关，而不是欣赏剧情，而且往往玩到一半就半途而废了。这次也是，由于没有"}</script>
 
         <link href="../css/stylesheet.css" rel="stylesheet" >
         <link href="../favicon.ico" rel="shortcut icon" type="image/x-icon" >
@@ -47,9 +48,11 @@
                 <a href="../archive.html">归档</a>
                 <a href="../tags.html">标签</a>
                 <a href="../search.html">搜索</a>
+                <a href="../about.html">关于</a>
                 <button id="theme-toggle" type="button" title="切换深色/浅色"></button>
             </nav>
         </section>
+        <div id="progress"><i></i></div>
 <section class="blog-post">
     <h1>琴心剑魄今何在</h1>
     <div class="blog-post-subheader">
@@ -214,6 +217,34 @@
                         box.classList.add('show');
                     });
                 }
+            })();
+        </script>
+        <script>
+            // Reading progress for the long posts, plus a way back to the top.
+            // The bar is a fixed strip at the very top; the button only shows
+            // once the reader is a screen or so down the page.
+            (function () {
+                var bar = document.querySelector('#progress i');
+                var top = document.createElement('a');
+                top.id = 'to-top';
+                top.href = '#';
+                top.textContent = '↑';
+                top.setAttribute('aria-label', '回到顶部');
+                document.body.appendChild(top);
+                var body = document.querySelector('.blog-post-content') || document.body;
+
+                function update() {
+                    var start = body.offsetTop;
+                    var end = start + body.offsetHeight - window.innerHeight;
+                    var p = (window.scrollY - start) / Math.max(1, end - start);
+                    p = p < 0 ? 0 : p > 1 ? 1 : p;
+                    if (bar) bar.style.width = (p * 100).toFixed(1) + '%';
+                    top.classList.toggle('show', window.scrollY > window.innerHeight);
+                }
+
+                window.addEventListener('scroll', update, { passive: true });
+                window.addEventListener('resize', update);
+                update();
             })();
         </script>
     </body>

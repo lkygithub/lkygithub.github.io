@@ -21,6 +21,7 @@
         <meta property="og:site_name" content="日日是好日">
         <meta property="og:image" content="https://ririshihaori.com/cover.jpg">
         <meta name="twitter:card" content="summary_large_image">
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"第一次提交golangci-lint报错","datePublished":"2021-04-28T03:26:26.000Z","author":{"@type":"Person","name":"Li Kangyu","url":"https://github.com/lkygithub"},"publisher":{"@type":"Person","name":"Li Kangyu"},"mainEntityOfPage":"https://ririshihaori.com/posts/2021-4-go_lint_errors.html","image":"https://ririshihaori.com/cover.jpg","keywords":"Go, 技术","description":"第一次开发的分支代码直接提交到远程后，触发了gitlab的pipeline，先是报了lint的几个错误， 修改提交之后又报了unittest的错误。 之后在把本地分支push到远程分支之前可以先本地 golangci lint run ./... 过lint，再 go test "}</script>
 
         <link href="../css/stylesheet.css" rel="stylesheet" >
         <link href="../favicon.ico" rel="shortcut icon" type="image/x-icon" >
@@ -47,9 +48,11 @@
                 <a href="../archive.html">归档</a>
                 <a href="../tags.html">标签</a>
                 <a href="../search.html">搜索</a>
+                <a href="../about.html">关于</a>
                 <button id="theme-toggle" type="button" title="切换深色/浅色"></button>
             </nav>
         </section>
+        <div id="progress"><i></i></div>
 <section class="blog-post">
     <h1>第一次提交golangci-lint报错</h1>
     <div class="blog-post-subheader">
@@ -218,6 +221,34 @@ cmd/server/handler.go:88:21: G601: Implicit memory aliasing in for loop. (gosec)
                         box.classList.add('show');
                     });
                 }
+            })();
+        </script>
+        <script>
+            // Reading progress for the long posts, plus a way back to the top.
+            // The bar is a fixed strip at the very top; the button only shows
+            // once the reader is a screen or so down the page.
+            (function () {
+                var bar = document.querySelector('#progress i');
+                var top = document.createElement('a');
+                top.id = 'to-top';
+                top.href = '#';
+                top.textContent = '↑';
+                top.setAttribute('aria-label', '回到顶部');
+                document.body.appendChild(top);
+                var body = document.querySelector('.blog-post-content') || document.body;
+
+                function update() {
+                    var start = body.offsetTop;
+                    var end = start + body.offsetHeight - window.innerHeight;
+                    var p = (window.scrollY - start) / Math.max(1, end - start);
+                    p = p < 0 ? 0 : p > 1 ? 1 : p;
+                    if (bar) bar.style.width = (p * 100).toFixed(1) + '%';
+                    top.classList.toggle('show', window.scrollY > window.innerHeight);
+                }
+
+                window.addEventListener('scroll', update, { passive: true });
+                window.addEventListener('resize', update);
+                update();
             })();
         </script>
     </body>

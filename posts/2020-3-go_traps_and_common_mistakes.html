@@ -21,6 +21,7 @@
         <meta property="og:site_name" content="日日是好日">
         <meta property="og:image" content="https://ririshihaori.com/cover.jpg">
         <meta name="twitter:card" content="summary_large_image">
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[转载]Golang新手可能会踩的50个坑","datePublished":"2020-03-29T11:26:30.000Z","author":{"@type":"Person","name":"Li Kangyu","url":"https://github.com/lkygithub"},"publisher":{"@type":"Person","name":"Li Kangyu"},"mainEntityOfPage":"https://ririshihaori.com/posts/2020-3-go_traps_and_common_mistakes.html","image":"https://ririshihaori.com/cover.jpg","keywords":"Go, 技术","description":"使用Golang时读到了这篇文章，感觉每一条都非常有用，所以转到这里。感谢原文作者和译者。 译文地址：https://segmentfault.com/a/1190000013739000 articleHeader43 原文地址：http://devs.cloudimmunit"}</script>
 
         <link href="../css/stylesheet.css" rel="stylesheet" >
         <link href="../favicon.ico" rel="shortcut icon" type="image/x-icon" >
@@ -47,9 +48,11 @@
                 <a href="../archive.html">归档</a>
                 <a href="../tags.html">标签</a>
                 <a href="../search.html">搜索</a>
+                <a href="../about.html">关于</a>
                 <button id="theme-toggle" type="button" title="切换深色/浅色"></button>
             </nav>
         </section>
+        <div id="progress"><i></i></div>
 <section class="blog-post">
     <h1>[转载]Golang新手可能会踩的50个坑</h1>
     <div class="blog-post-subheader">
@@ -2142,6 +2145,34 @@ cannot take the address of m[&quot;x&quot;]</p>
                         box.classList.add('show');
                     });
                 }
+            })();
+        </script>
+        <script>
+            // Reading progress for the long posts, plus a way back to the top.
+            // The bar is a fixed strip at the very top; the button only shows
+            // once the reader is a screen or so down the page.
+            (function () {
+                var bar = document.querySelector('#progress i');
+                var top = document.createElement('a');
+                top.id = 'to-top';
+                top.href = '#';
+                top.textContent = '↑';
+                top.setAttribute('aria-label', '回到顶部');
+                document.body.appendChild(top);
+                var body = document.querySelector('.blog-post-content') || document.body;
+
+                function update() {
+                    var start = body.offsetTop;
+                    var end = start + body.offsetHeight - window.innerHeight;
+                    var p = (window.scrollY - start) / Math.max(1, end - start);
+                    p = p < 0 ? 0 : p > 1 ? 1 : p;
+                    if (bar) bar.style.width = (p * 100).toFixed(1) + '%';
+                    top.classList.toggle('show', window.scrollY > window.innerHeight);
+                }
+
+                window.addEventListener('scroll', update, { passive: true });
+                window.addEventListener('resize', update);
+                update();
             })();
         </script>
     </body>

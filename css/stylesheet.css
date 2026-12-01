@@ -397,6 +397,89 @@ html.dark #theme-toggle::after {
     content: '浅色';
 }
 
+/* ---- pagination ---- */
+
+#pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 2em;
+    margin: 2.5em 0 1em;
+    font-size: 0.9em;
+}
+
+#pager a {
+    color: #555;
+}
+
+#pager a:hover {
+    text-decoration: underline;
+}
+
+html.dark #pager a {
+    color: #9a9a9a;
+}
+
+/* ---- reading progress + back to top ---- */
+
+/* Fixed to the top of the viewport; the fill is sized by the script. */
+#progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: 9;
+    background: transparent;
+    pointer-events: none;
+}
+
+#progress i {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: #999;
+}
+
+html.dark #progress i {
+    background: #666;
+}
+
+#to-top {
+    position: fixed;
+    right: 1.2em;
+    bottom: 1.2em;
+    width: 2.2em;
+    height: 2.2em;
+    line-height: 2.2em;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    background: #fff;
+    color: #555;
+    font-size: 0.9em;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.15s;
+    z-index: 9;
+}
+
+#to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+html.dark #to-top {
+    background: #262626;
+    border-color: #3a3a3a;
+    color: #9a9a9a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #to-top {
+        transition: none;
+    }
+}
+
 /* ---- dark mode ----
    The class is set in <head> from localStorage, falling back to the system
    setting, so the toggle can override it without a flash of the wrong theme. */
