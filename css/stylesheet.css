@@ -53,6 +53,13 @@ html.dark .blog-post-content a {
     display: inline-block;
 }
 
+/* The list always reserves ten rows, so a short last page does not pull the
+   cover image and the footer up with it. */
+.posts_listing {
+    min-height: 13em;
+    min-height: 10lh;
+}
+
 /* One row per post: the date is a fixed column so every title starts at the
    same x, and a title too long for one line wraps inside its own column
    instead of dropping below the date. */
