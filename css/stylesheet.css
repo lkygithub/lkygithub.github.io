@@ -57,7 +57,7 @@ html.dark .blog-post-content a {
    that wrapped onto a second line — does not pull the cover image and the
    footer up with it. The row height is one variable so the two stay in step. */
 .posts_listing {
-    --row-height: 2.2em;
+    --row-height: 1.75em;
     min-height: calc(10 * var(--row-height));
 }
 
