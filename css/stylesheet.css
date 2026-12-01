@@ -53,11 +53,12 @@ html.dark .blog-post-content a {
     display: inline-block;
 }
 
-/* The list always reserves ten rows, so a short last page does not pull the
-   cover image and the footer up with it. */
+/* Ten rows are always reserved, so a page with fewer posts — or with a title
+   that wrapped onto a second line — does not pull the cover image and the
+   footer up with it. The row height is one variable so the two stay in step. */
 .posts_listing {
-    min-height: 13em;
-    min-height: 10lh;
+    --row-height: 2.2em;
+    min-height: calc(10 * var(--row-height));
 }
 
 /* One row per post: the date is a fixed column so every title starts at the
@@ -66,6 +67,7 @@ html.dark .blog-post-content a {
 #posts {
     display: flex;
     align-items: baseline;
+    line-height: var(--row-height);
 }
 
 #date.date-time-title {
